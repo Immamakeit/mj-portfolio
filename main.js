@@ -159,6 +159,41 @@
   document.fonts ? document.fonts.ready.then(initInk) : initInk();
   initInk();
 
+  /* ---------- hr flow: steps + auto tour ---------- */
+  const steps = $$('.flow__step');
+  const fill = $('#flow-fill');
+  let flowTimer = null;
+  const pick = (i, focus) => {
+    steps.forEach((s, k) => {
+      const on = k === i;
+      s.setAttribute('aria-selected', on);
+      s.tabIndex = on ? 0 : -1;
+      s.classList.toggle('is-done', k < i);
+      $('#' + s.getAttribute('aria-controls')).hidden = !on;
+    });
+    fill.style.transform = `scaleX(${i / (steps.length - 1)})`;
+    if (focus) steps[i].focus();
+  };
+  const stopTour = () => { clearInterval(flowTimer); flowTimer = null; };
+  steps.forEach((s, i) => {
+    s.addEventListener('click', () => { stopTour(); pick(i); });
+    s.addEventListener('keydown', e => {
+      const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (dir) { e.preventDefault(); stopTour(); pick((i + dir + steps.length) % steps.length, true); }
+    });
+  });
+  const flowEl = $('#flow');
+  ['pointerenter', 'focusin'].forEach(ev => flowEl.addEventListener(ev, stopTour));
+  if (!reduce) {
+    const fio = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      fio.disconnect();
+      let i = 0;
+      flowTimer = setInterval(() => { i++; if (i >= steps.length) return stopTour(); pick(i); }, 2600);
+    }, { threshold: 0.5 });
+    fio.observe(flowEl);
+  }
+
   /* ---------- payslip calculator ---------- */
   const inBase = $('#in-base');
   const inHours = $('#in-hours');
