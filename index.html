@@ -31,14 +31,30 @@
     <a href="#ledger">경력</a>
     <a href="#skills">역량</a>
     <a href="#hr">인사 흐름</a>
-    <a href="#payslip">계산해 보기</a>
+    <a href="#lab">실무 체험</a>
     <a href="#tools">도구·자격</a>
     <a href="#proof">증빙</a>
   </nav>
   <a class="topbar__cta" href="#contact">연락하기</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="목차 열기"><span></span><span></span></button>
   <div class="folio" aria-hidden="true"><span id="folio-num">01</span> / 09</div>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 </header>
+
+<nav class="sheet" id="sheet" aria-label="목차" hidden>
+  <p class="sheet__title mono">목차</p>
+  <ol>
+    <li><a href="#top"><span class="mono">01</span>처음</a></li>
+    <li><a href="#ways"><span class="mono">02</span>일하는 방식</a></li>
+    <li><a href="#ledger"><span class="mono">03</span>경력 원장</a></li>
+    <li><a href="#skills"><span class="mono">04</span>직무 역량</a></li>
+    <li><a href="#hr"><span class="mono">05</span>입사부터 퇴사까지</a></li>
+    <li><a href="#lab"><span class="mono">06</span>실무 체험</a></li>
+    <li><a href="#tools"><span class="mono">07</span>도구와 자격</a></li>
+    <li><a href="#proof"><span class="mono">08</span>증빙 서류철</a></li>
+    <li><a href="#contact"><span class="mono">09</span>연락하기</a></li>
+  </ol>
+</nav>
 
 <main id="main">
 
@@ -96,7 +112,6 @@
     <header class="section__head">
       <p class="section__no mono">02</p>
       <h2 class="section__title reveal">일하는 방식</h2>
-      <p class="section__desc reveal">업무 목록보다 먼저 보여 드리고 싶은 습관 세 가지입니다.</p>
     </header>
 
     <ol class="ways__list">
@@ -123,7 +138,6 @@
     <header class="section__head">
       <p class="section__no mono">03</p>
       <h2 class="section__title reveal">경력 원장</h2>
-      <p class="section__desc reveal">행을 누르면 그 기간에 맡았던 일이 펼쳐집니다. 막대 길이는 전체 54개월 중 차지하는 비율입니다.</p>
     </header>
 
     <div class="ledger__table" role="list">
@@ -254,7 +268,6 @@
     <header class="section__head">
       <p class="section__no mono">04</p>
       <h2 class="section__title reveal">직무 역량</h2>
-      <p class="section__desc reveal">다섯 갈래로 나눴습니다. 회사별로 어디서 해 봤는지 함께 적었습니다.</p>
     </header>
 
     <div class="tabs reveal">
@@ -311,7 +324,7 @@
     <header class="section__head">
       <p class="section__no mono">05</p>
       <h2 class="section__title reveal">입사부터 퇴사까지</h2>
-      <p class="section__desc reveal">구성원 한 명이 회사에 들어와 떠날 때까지, 인사 담당자의 손을 거치는 순간을 따라가 봤습니다. 단계를 누르면 그때 제가 맡았던 일이 나옵니다.</p>
+      <p class="section__desc reveal">한 사람이 입사해서 퇴사할 때까지 오가는 계약서와 신고, 급여는 모두 경영지원팀을 거쳐 갑니다.</p>
     </header>
 
     <div class="flow reveal" id="flow">
@@ -336,7 +349,7 @@
           <p class="flow__quote">근태 기록에서 시작해 지급일에 끝나는, 가장 자주 반복되는 일입니다.</p>
           <ul class="flow__list">
             <li><b>근태 확인</b><span>임직원별 근무 기록과 연장근로시간을 확인했습니다.</span><em>크린바이오텍</em></li>
-            <li><b>연장근로수당 계산</b><span>통상시급과 연장근로시간으로 수당을 산정했습니다. 아래에서 직접 계산해 볼 수 있습니다.</span><em>크린바이오텍</em></li>
+            <li><b>연장근로수당 계산</b><span>통상시급과 연장근로시간으로 수당을 산정했습니다. <a href="#lab" data-lab="2">계산기 →</a></span><em>크린바이오텍</em></li>
             <li><b>급여 지급</b><span>월 급여와 수당을 확정해 지급까지 마쳤습니다.</span><em>크린바이오텍</em></li>
             <li><b>원천세 신고</b><span>고객사 급여에서 원천징수한 세금을 신고했습니다.</span><em>지수회계법인</em></li>
           </ul>
@@ -359,70 +372,202 @@
     </div>
   </section>
 
-  <!-- 06 PAYSLIP -->
-  <section class="section payslip" id="payslip" data-folio="06">
+  <!-- 06 LAB -->
+  <section class="section lab" id="lab" data-folio="06">
     <header class="section__head">
       <p class="section__no mono">06</p>
-      <h2 class="section__title reveal">연장근로수당, 직접 계산해 보기</h2>
-      <p class="section__desc reveal">매달 하던 계산을 그대로 옮겼습니다. 값을 바꾸고 <b>연장근로수당</b> 행에 마우스를 올리면, 그 금액이 어떤 값에서 나왔는지 표시됩니다.</p>
+      <h2 class="section__title reveal">실무, 직접 돌려 보기</h2>
+      <p class="section__desc reveal">인사, 급여, 회계, 세무, 자금. 경영지원팀에서 매달 반복하던 계산들입니다.</p>
     </header>
 
-    <div class="slip reveal">
-      <div class="slip__inputs">
-        <label class="field" data-src="base">
-          <span class="field__label">월 통상임금</span>
-          <span class="field__input">
-            <input id="in-base" type="text" inputmode="numeric" value="2,600,000" aria-describedby="base-hint">
-            <span>원</span>
-          </span>
-          <small id="base-hint">기본급과 고정 수당 합계</small>
-        </label>
+    <div class="lab__box reveal">
+      <div class="lab__tabs" role="tablist" aria-label="실무 도구">
+        <button role="tab" aria-selected="true" aria-controls="lp1" id="lt1"><span class="mono">01</span><b>인사</b><small>연차 계산</small></button>
+        <button role="tab" aria-selected="false" aria-controls="lp2" id="lt2" tabindex="-1"><span class="mono">02</span><b>급여</b><small>연장근로수당</small></button>
+        <button role="tab" aria-selected="false" aria-controls="lp3" id="lt3" tabindex="-1"><span class="mono">03</span><b>회계</b><small>분개</small></button>
+        <button role="tab" aria-selected="false" aria-controls="lp4" id="lt4" tabindex="-1"><span class="mono">04</span><b>세무</b><small>부가가치세</small></button>
+        <button role="tab" aria-selected="false" aria-controls="lp5" id="lt5" tabindex="-1"><span class="mono">05</span><b>재무</b><small>월 자금 흐름</small></button>
+      </div>
 
-        <label class="field" data-src="hours">
-          <span class="field__label">이번 달 연장근로 <output id="out-hours" class="mono">12</output>시간</span>
-          <input id="in-hours" class="range" type="range" min="0" max="52" step="1" value="12">
-          <small>주 12시간 한도 기준, 월 최대 52시간</small>
-        </label>
-
-        <div class="field field--static" data-src="std">
-          <span class="field__label">월 소정근로시간</span>
-          <span class="field__value mono">209시간</span>
-          <small>(주 40시간 + 주휴 8시간) × 4.345주</small>
+      <!-- 인사: 연차 -->
+      <div class="lab__panel" role="tabpanel" id="lp1" aria-labelledby="lt1">
+        <p class="lab__lead">연차는 입사일에서 시작합니다. 1년 미만에는 한 달 개근마다 하루, 1년이 지나면 15일, 그 뒤로는 2년마다 하루씩 늘어 최대 25일입니다.</p>
+        <div class="slip">
+          <div class="slip__inputs">
+            <label class="field">
+              <span class="field__label">입사일</span>
+              <span class="field__input"><input id="lv-join" type="date" value="2023-03-02"></span>
+            </label>
+            <label class="field">
+              <span class="field__label">기준일</span>
+              <span class="field__input"><input id="lv-base" type="date"></span>
+              <small>입사일 기준으로 계산합니다</small>
+            </label>
+            <div class="presets" role="group" aria-label="예시 근속">
+              <button type="button" data-years="0.5">6개월</button>
+              <button type="button" data-years="1">1년</button>
+              <button type="button" data-years="3">3년</button>
+              <button type="button" data-years="10">10년</button>
+              <button type="button" data-years="21">21년</button>
+            </div>
+          </div>
+          <div class="slip__paper">
+            <div class="slip__head"><p>연차휴가 발생 내역 <span class="mono">(예시)</span></p><p class="mono" id="lv-tenure"></p></div>
+            <div class="big">
+              <span class="big__num mono" id="lv-days">0</span><span class="big__unit">일</span>
+              <p class="big__label" id="lv-label"></p>
+            </div>
+            <p class="rule-line" id="lv-rule"></p>
+            <div class="bars" id="lv-bars" aria-hidden="true"></div>
+            <p class="slip__note">상시근로자 5인 이상, 매월 개근·연 80% 이상 출근 기준. 회계연도 기준으로 운영하면 비례 계산이 따로 필요합니다.</p>
+          </div>
         </div>
       </div>
 
-      <div class="slip__paper" aria-live="polite">
-        <div class="slip__head">
-          <p>급여명세서 <span class="mono">(예시)</span></p>
-          <p class="mono" id="slip-month"></p>
+      <!-- 급여: 연장근로수당 -->
+      <div class="lab__panel" role="tabpanel" id="lp2" aria-labelledby="lt2" hidden>
+        <p class="lab__lead">연장근로수당은 근태 기록에서 시작합니다. 월 통상임금을 209시간으로 나눠 통상시급을 구하고, 연장근로시간과 1.5배를 곱합니다.</p>
+        <div class="slip">
+          <div class="slip__inputs">
+            <label class="field" data-src="base">
+              <span class="field__label">월 통상임금</span>
+              <span class="field__input">
+                <input id="in-base" type="text" inputmode="numeric" value="2,600,000" aria-describedby="base-hint">
+                <span>원</span>
+              </span>
+              <small id="base-hint">기본급과 고정 수당 합계</small>
+            </label>
+
+            <label class="field" data-src="hours">
+              <span class="field__label">이번 달 연장근로 <output id="out-hours" class="mono">12</output>시간</span>
+              <input id="in-hours" class="range" type="range" min="0" max="52" step="1" value="12">
+              <small>주 12시간 한도 기준, 월 최대 52시간</small>
+            </label>
+
+            <div class="field field--static" data-src="std">
+              <span class="field__label">월 소정근로시간</span>
+              <span class="field__value mono">209시간</span>
+              <small>(주 40시간 + 주휴 8시간) × 4.345주</small>
+            </div>
+          </div>
+
+          <div class="slip__paper" aria-live="polite">
+            <div class="slip__head">
+              <p>급여명세서 <span class="mono">(예시)</span></p>
+              <p class="mono" id="slip-month"></p>
+            </div>
+            <table class="slip__table">
+              <tbody>
+                <tr data-dep="base std">
+                  <th>통상시급</th>
+                  <td class="calc mono">통상임금 ÷ 209</td>
+                  <td class="num mono" id="o-hourly">0</td>
+                </tr>
+                <tr class="is-target" data-dep="base std hours hourly" tabindex="0">
+                  <th>연장근로수당</th>
+                  <td class="calc mono">시급 × 1.5 × <span id="o-h">12</span>h</td>
+                  <td class="num mono" id="o-ot">0</td>
+                </tr>
+                <tr>
+                  <th>기본 지급액</th>
+                  <td class="calc mono">통상임금</td>
+                  <td class="num mono" id="o-base">0</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th>지급 합계</th>
+                  <td></td>
+                  <td class="num mono" id="o-total">0</td>
+                </tr>
+              </tfoot>
+            </table>
+            <p class="slip__note">공제 전 금액. 통상임금 범위, 포괄임금 여부, 사업장 규정에 따라 달라집니다.</p>
+          </div>
         </div>
-        <table class="slip__table">
-          <tbody>
-            <tr data-dep="base std">
-              <th>통상시급</th>
-              <td class="calc mono">통상임금 ÷ 209</td>
-              <td class="num mono" id="o-hourly">0</td>
-            </tr>
-            <tr class="is-target" data-dep="base std hours hourly" tabindex="0">
-              <th>연장근로수당</th>
-              <td class="calc mono">시급 × 1.5 × <span id="o-h">12</span>h</td>
-              <td class="num mono" id="o-ot">0</td>
-            </tr>
-            <tr>
-              <th>기본 지급액</th>
-              <td class="calc mono">통상임금</td>
-              <td class="num mono" id="o-base">0</td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr>
-              <th>지급 합계</th>
-              <td></td>
-              <td class="num mono" id="o-total">0</td>
-            </tr>
-          </tfoot>
-        </table>
-        <p class="slip__note">공제 전 금액입니다. 실제 산정은 통상임금 범위, 포괄임금 여부, 사업장 규정에 따라 달라집니다.</p>
+      </div>
+
+      <!-- 회계: 분개 -->
+      <div class="lab__panel" role="tabpanel" id="lp3" aria-labelledby="lt3" hidden>
+        <p class="lab__lead">경영지원팀에서 자주 일어나는 거래들입니다. 어떤 거래든 차변과 대변의 합은 같아야 합니다.</p>
+        <div class="slip">
+          <div class="slip__inputs">
+            <div class="txlist" role="radiogroup" aria-label="거래" id="tx-list"></div>
+            <label class="field">
+              <span class="field__label" id="tx-amt-label">금액</span>
+              <span class="field__input"><input id="tx-amt" type="text" inputmode="numeric"><span>원</span></span>
+            </label>
+          </div>
+          <div class="slip__paper journal">
+            <div class="slip__head"><p>전표 <span class="mono">(예시)</span></p><p class="mono" id="tx-no"></p></div>
+            <p class="journal__memo" id="tx-memo"></p>
+            <div class="journal__grid">
+              <div><p class="journal__side">차변</p><ul id="tx-dr"></ul><p class="journal__sum"><span>합계</span><b class="mono" id="tx-drs"></b></p></div>
+              <div><p class="journal__side">대변</p><ul id="tx-cr"></ul><p class="journal__sum"><span>합계</span><b class="mono" id="tx-crs"></b></p></div>
+            </div>
+            <div class="minstamp" id="tx-stamp" aria-hidden="true">대차일치</div>
+            <p class="slip__note" id="tx-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 세무: 부가세 -->
+      <div class="lab__panel" role="tabpanel" id="lp4" aria-labelledby="lt4" hidden>
+        <p class="lab__lead">세무대리인에게 넘기던 신고자료의 핵심입니다. 매출에서 받은 부가세와 매입에서 낸 부가세의 차이가 납부할 세금이 됩니다.</p>
+        <div class="slip">
+          <div class="slip__inputs">
+            <label class="field">
+              <span class="field__label">매출 공급가액 <small>세금계산서 발행분</small></span>
+              <span class="field__input"><input id="vat-sale" type="text" inputmode="numeric" value="48,000,000"><span>원</span></span>
+            </label>
+            <label class="field">
+              <span class="field__label">매입 공급가액 <small>공제 가능분</small></span>
+              <span class="field__input"><input id="vat-buy" type="text" inputmode="numeric" value="31,500,000"><span>원</span></span>
+              <small>세금계산서·법인카드 매입 중 공제 대상</small>
+            </label>
+            <label class="field">
+              <span class="field__label">카드 영수증 역산 <small>합계 → 공급가액</small></span>
+              <span class="field__input"><input id="vat-rev" type="text" inputmode="numeric" value="55,000"><span>원</span></span>
+              <small id="vat-rev-out"></small>
+            </label>
+          </div>
+          <div class="slip__paper">
+            <div class="slip__head"><p>부가가치세 신고 요약 <span class="mono">(예시)</span></p><p class="mono">분기</p></div>
+            <table class="slip__table">
+              <tbody>
+                <tr><th>매출세액</th><td class="calc mono">매출 공급가액 × 10%</td><td class="num mono" id="vat-out">0</td></tr>
+                <tr><th>매입세액</th><td class="calc mono">매입 공급가액 × 10%</td><td class="num mono" id="vat-in">0</td></tr>
+              </tbody>
+              <tfoot><tr><th id="vat-pay-label">납부세액</th><td class="calc mono">매출세액 − 매입세액</td><td class="num mono" id="vat-pay">0</td></tr></tfoot>
+            </table>
+            <div class="vatbar" aria-hidden="true"><span class="vatbar__in" id="vat-bar-in"></span><span class="vatbar__pay" id="vat-bar-pay"></span></div>
+            <div class="vatbar__legend"><span><i class="k-in"></i>매입세액으로 공제</span><span><i class="k-pay"></i>납부</span></div>
+            <p class="slip__note">일반과세자 기준. 가산세와 각종 공제·감면은 제외했습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 재무: 자금 흐름 -->
+      <div class="lab__panel" role="tabpanel" id="lp5" aria-labelledby="lt5" hidden>
+        <p class="lab__lead">일·주·월 자금보고에서 가장 먼저 보던 것은 이번 달 잔액이 언제 가장 낮아지는지였습니다. 급여일과 카드 결제일이 몰리는 주가 가장 위험합니다.</p>
+        <div class="slip">
+          <div class="slip__inputs cashin">
+            <label class="field"><span class="field__label">월초 잔액 <output class="mono" id="cf-o0"></output></span><input class="range" type="range" id="cf-open" min="0" max="100" step="1" value="38"></label>
+            <label class="field"><span class="field__label">10일 · 매출 대금 회수 <output class="mono" id="cf-o1"></output></span><input class="range" type="range" id="cf-in" min="0" max="100" step="1" value="45"></label>
+            <label class="field"><span class="field__label">15일 · 법인카드 대금 <output class="mono" id="cf-o2"></output></span><input class="range" type="range" id="cf-card" min="0" max="40" step="1" value="8"></label>
+            <label class="field"><span class="field__label">25일 · 급여 지급 <output class="mono" id="cf-o3"></output></span><input class="range" type="range" id="cf-pay" min="0" max="80" step="1" value="42"></label>
+            <label class="field"><span class="field__label">말일 · 거래처 대금 <output class="mono" id="cf-o4"></output></span><input class="range" type="range" id="cf-ap" min="0" max="80" step="1" value="25"></label>
+          </div>
+          <div class="slip__paper">
+            <div class="slip__head"><p>월간 자금 흐름 <span class="mono">(단위: 백만 원)</span></p><p class="mono">최소 보유 10</p></div>
+            <svg class="cashchart" id="cf-chart" viewBox="0 0 520 240" role="img" aria-label="일별 잔액 추이"></svg>
+            <dl class="cashsum">
+              <div><dt>월말 잔액</dt><dd class="mono" id="cf-end"></dd></div>
+              <div><dt>최저 잔액</dt><dd class="mono" id="cf-min"></dd></div>
+            </dl>
+            <p class="cashmsg" id="cf-msg"></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -435,8 +580,8 @@
     </header>
 
     <div class="tools__wrap">
-      <div class="toolset reveal">
-        <h3 class="subhead">써 온 프로그램</h3>
+      <details class="fold toolset reveal" open>
+        <summary class="subhead">써 온 프로그램 <span class="mono">6</span></summary>
         <ul class="toollist">
           <li><b>더존 위하고</b><span>회계법인 기장, 세무신고</span></li>
           <li><b>더존 Smart A</b><span>기간별 장부 조회, 결산 후 재무제표 작성</span></li>
@@ -445,10 +590,11 @@
           <li><b>Excel · Word · PowerPoint</b><span>데이터 추출과 교차 검증, 자금보고 자료</span></li>
           <li><b>Notion · Slack · OneDrive</b><span>업무 기록, 협업</span></li>
         </ul>
-      </div>
+      </details>
 
       <div class="certs reveal">
-        <h3 class="subhead">자격</h3>
+        <details class="fold" open>
+        <summary class="subhead">자격 <span class="mono">6</span></summary>
         <ul class="certlist">
           <li><button type="button" data-doc="lic-cas1"><time class="mono">2018.12</time><b>전산회계 1급</b><span>한국세무사회 · 국가공인</span><i class="certlist__see">사본</i></button></li>
           <li><button type="button" data-doc="lic-word"><time class="mono">2019.03</time><b>MOS Word Expert</b><span>Microsoft</span><i class="certlist__see">사본</i></button></li>
@@ -457,6 +603,7 @@
           <li><button type="button" data-doc="lic-fat1"><time class="mono">2019.08</time><b>회계정보처리(FAT) 1급</b><span>한국공인회계사회 · 국가공인</span><i class="certlist__see">사본</i></button></li>
           <li><button type="button" data-doc="lic-excel"><time class="mono">2021.03</time><b>MOS Excel Expert</b><span>Microsoft</span><i class="certlist__see">사본</i></button></li>
         </ul>
+        </details>
 
         <h3 class="subhead subhead--gap">학력</h3>
         <div class="edu">
@@ -473,17 +620,33 @@
     <header class="section__head">
       <p class="section__no mono">08</p>
       <h2 class="section__title reveal">증빙 서류철</h2>
-      <p class="section__desc reveal">장부에는 증빙이 붙어야 합니다. 이 페이지에 적은 경력과 자격의 원본 사본입니다. 생년월일, 연락처, 주민등록번호, 자격번호처럼 개인을 특정할 수 있는 정보는 가렸습니다.</p>
+      <p class="section__desc reveal">장부에는 증빙이 붙어야 합니다. 경력과 자격, 학력의 원본 사본입니다.</p>
+      <p class="section__note reveal">*민감정보는 마스킹 처리 되어있습니다.</p>
     </header>
 
-    <div class="proof__filters reveal" role="group" aria-label="서류 종류">
+    <div class="proof__bar reveal">
+    <div class="proof__filters" role="group" aria-label="서류 종류">
       <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">전체 <span class="mono" data-count-of="all"></span></button>
       <button type="button" class="chip" data-filter="career" aria-pressed="false">경력 <span class="mono" data-count-of="career"></span></button>
       <button type="button" class="chip" data-filter="license" aria-pressed="false">자격 <span class="mono" data-count-of="license"></span></button>
       <button type="button" class="chip" data-filter="edu" aria-pressed="false">학력 <span class="mono" data-count-of="edu"></span></button>
     </div>
+    <div class="viewswitch" role="radiogroup" aria-label="보기 방식">
+      <span class="viewswitch__thumb" aria-hidden="true"></span>
+      <button type="button" role="radio" aria-checked="true" data-mode="shelf">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4v12M7 6v10M11 3v13M15 7l2 9M2 16.5h16"/></svg>꽂아 보기
+      </button>
+      <button type="button" role="radio" aria-checked="false" data-mode="grid">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="11" y="3" width="6" height="6" rx="1"/><rect x="3" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>펼쳐 보기
+      </button>
+    </div>
+    </div>
 
-    <ul class="binder" id="binder"></ul>
+    <div class="shelf" id="shelf">
+      <ul class="shelf__row" id="shelf-row"></ul>
+      <div class="shelf__board" aria-hidden="true"></div>
+    </div>
+    <ul class="binder" id="binder" hidden></ul>
   </section>
 
   <!-- 09 CONTACT -->
@@ -501,7 +664,7 @@
 
 <footer class="footer">
   <p>© 2026 정민지</p>
-  <p class="mono">이 페이지의 기간과 이력은 이력서 기준입니다.</p>
+  <p class="mono">alswl981229@naver.com</p>
 </footer>
 
 <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
