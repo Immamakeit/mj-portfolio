@@ -32,9 +32,10 @@
     <a href="#skills">역량</a>
     <a href="#payslip">계산해 보기</a>
     <a href="#tools">도구·자격</a>
+    <a href="#proof">증빙</a>
   </nav>
   <a class="topbar__cta" href="#contact">연락하기</a>
-  <div class="folio" aria-hidden="true"><span id="folio-num">01</span> / 07</div>
+  <div class="folio" aria-hidden="true"><span id="folio-num">01</span> / 08</div>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 </header>
 
@@ -173,6 +174,7 @@
             </div>
           </div>
           <p class="entry__tool mono">이카운트 · Excel · Notion · Slack</p>
+          <button class="proof-link" type="button" data-doc="career-cleanbio">경력증명서 보기</button>
         </div>
       </article>
 
@@ -230,7 +232,11 @@
             </div>
           </div>
           <p class="entry__tool mono">더존 위하고 · 더존 Smart A · 세무사랑 · Excel</p>
-          <p class="entry__note">근무 중 가은회계법인이 지수회계법인에 합병되어 한 기간으로 적었습니다.</p>
+          <p class="entry__note">근무 중 가은회계법인이 지수회계법인에 합병되어 한 기간으로 적었습니다. 경력증명서도 합병 전후 두 장입니다.</p>
+          <div class="proof-links">
+            <button class="proof-link" type="button" data-doc="career-gaeun">가은회계법인 경력증명서</button>
+            <button class="proof-link" type="button" data-doc="career-jisu">지수회계법인 경력증명서</button>
+          </div>
         </div>
       </article>
 
@@ -389,27 +395,45 @@
       <div class="certs reveal">
         <h3 class="subhead">자격</h3>
         <ul class="certlist">
-          <li><time class="mono">2018.12</time><b>전산회계 1급</b><span>한국세무사회 · 국가공인</span></li>
-          <li><time class="mono">2019.03</time><b>MOS Word Expert</b><span>Microsoft</span></li>
-          <li><time class="mono">2019.04</time><b>MOS Access Core</b><span>Microsoft</span></li>
-          <li><time class="mono">2019.06</time><b>전산세무 2급</b><span>한국세무사회 · 국가공인</span></li>
-          <li><time class="mono">2019.08</time><b>회계정보처리(FAT) 1급</b><span>한국공인회계사회 · 국가공인</span></li>
-          <li><time class="mono">2021.03</time><b>MOS Excel Expert</b><span>Microsoft</span></li>
+          <li><button type="button" data-doc="lic-cas1"><time class="mono">2018.12</time><b>전산회계 1급</b><span>한국세무사회 · 국가공인</span><i class="certlist__see">사본</i></button></li>
+          <li><button type="button" data-doc="lic-word"><time class="mono">2019.03</time><b>MOS Word Expert</b><span>Microsoft</span><i class="certlist__see">사본</i></button></li>
+          <li><button type="button" data-doc="lic-access"><time class="mono">2019.04</time><b>MOS Access Core</b><span>Microsoft</span><i class="certlist__see">사본</i></button></li>
+          <li><button type="button" data-doc="lic-cat2"><time class="mono">2019.06</time><b>전산세무 2급</b><span>한국세무사회 · 국가공인</span><i class="certlist__see">사본</i></button></li>
+          <li><button type="button" data-doc="lic-fat1"><time class="mono">2019.08</time><b>회계정보처리(FAT) 1급</b><span>한국공인회계사회 · 국가공인</span><i class="certlist__see">사본</i></button></li>
+          <li><button type="button" data-doc="lic-excel"><time class="mono">2021.03</time><b>MOS Excel Expert</b><span>Microsoft</span><i class="certlist__see">사본</i></button></li>
         </ul>
 
         <h3 class="subhead subhead--gap">학력</h3>
         <div class="edu">
           <p class="mono">2017.03 — 2021.02</p>
-          <p><b>동명대학교 금융회계학과</b> 졸업</p>
+          <p><b>동명대학교 금융회계학과</b> 졸업 <button class="proof-link proof-link--inline" type="button" data-doc="graduation">졸업증명서</button></p>
           <p class="edu__sub">부전공 광고홍보학과 · 학점 3.71 / 4.5</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 07 CONTACT -->
-  <section class="section contact" id="contact" data-folio="07">
-    <p class="section__no mono">07</p>
+  <!-- 07 PROOF -->
+  <section class="section proof" id="proof" data-folio="07">
+    <header class="section__head">
+      <p class="section__no mono">07</p>
+      <h2 class="section__title reveal">증빙 서류철</h2>
+      <p class="section__desc reveal">장부에는 증빙이 붙어야 합니다. 이 페이지에 적은 경력과 자격의 원본 사본입니다. 생년월일, 연락처, 주민등록번호, 자격번호처럼 개인을 특정할 수 있는 정보는 가렸습니다.</p>
+    </header>
+
+    <div class="proof__filters reveal" role="group" aria-label="서류 종류">
+      <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">전체 <span class="mono" data-count-of="all"></span></button>
+      <button type="button" class="chip" data-filter="career" aria-pressed="false">경력 <span class="mono" data-count-of="career"></span></button>
+      <button type="button" class="chip" data-filter="license" aria-pressed="false">자격 <span class="mono" data-count-of="license"></span></button>
+      <button type="button" class="chip" data-filter="edu" aria-pressed="false">학력 <span class="mono" data-count-of="edu"></span></button>
+    </div>
+
+    <ul class="binder" id="binder"></ul>
+  </section>
+
+  <!-- 08 CONTACT -->
+  <section class="section contact" id="contact" data-folio="08">
+    <p class="section__no mono">08</p>
     <h2 class="contact__title reveal">마감 날짜가 있는 일을<br>믿고 맡길 사람을 찾고 계신다면.</h2>
     <div class="contact__row reveal">
       <a class="contact__mail" href="mailto:alswl981229@naver.com">alswl981229@naver.com</a>
@@ -424,6 +448,30 @@
   <p>© 2026 정민지</p>
   <p class="mono">이 페이지의 기간과 이력은 이력서 기준입니다.</p>
 </footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer__bar">
+    <p class="viewer__no mono" id="viewer-no"></p>
+    <div class="viewer__meta">
+      <h3 id="viewer-title"></h3>
+      <p id="viewer-sub"></p>
+    </div>
+    <button class="viewer__btn" type="button" id="viewer-zoom" aria-label="확대">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/></svg>
+    </button>
+    <button class="viewer__btn" type="button" id="viewer-close" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="viewer__stage" id="viewer-stage">
+    <img id="viewer-img" alt="">
+  </div>
+  <div class="viewer__foot">
+    <button class="viewer__nav" type="button" id="viewer-prev" aria-label="이전 서류">←</button>
+    <p class="viewer__count mono" id="viewer-count"></p>
+    <button class="viewer__nav" type="button" id="viewer-next" aria-label="다음 서류">→</button>
+  </div>
+</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

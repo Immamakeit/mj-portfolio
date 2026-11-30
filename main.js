@@ -228,4 +228,129 @@
       showDeps(row, on);
     });
   });
+  /* ---------- proof binder + viewer ---------- */
+  const D = 'assets/docs/';
+  const DOCS = [
+    { id: 'career-cleanbio', kind: 'career', title: '경력증명서 — 크린바이오텍(주)', sub: '경영지원부문 · 2025.02.10 – 2026.06.12', pages: ['cert-career-cleanbio'] },
+    { id: 'career-jisu', kind: 'career', title: '경력증명서 — 지수회계법인', sub: '세무기장팀 · 2023.10.01 – 2023.11.21 (합병 후)', pages: ['cert-career-jisu'] },
+    { id: 'career-gaeun', kind: 'career', title: '경력증명서 — 가은회계법인 도곡분사무소', sub: '세무기장팀 · 2021.05.06 – 2023.09.30 (합병 전)', pages: ['cert-career-gaeun'] },
+    { id: 'career-desc', kind: 'career', title: '경력기술서', sub: '직무 역량 · 사용 도구 · 주요 경력 (3쪽)', pages: ['career-description-1', 'career-description-2', 'career-description-3'] },
+    { id: 'lic-cas1', kind: 'license', shape: 'card', title: '전산회계 1급', sub: '한국세무사회 · 국가공인 · 2018.12.20 합격', pages: ['lic-cas1'] },
+    { id: 'lic-cat2', kind: 'license', shape: 'card', title: '전산세무 2급', sub: '한국세무사회 · 국가공인 · 2019.06.20 합격', pages: ['lic-cat2'] },
+    { id: 'lic-fat1', kind: 'license', shape: 'card', title: '회계정보처리(FAT) 1급', sub: '한국공인회계사회 · 국가공인 · 2019.08.13 합격', pages: ['lic-fat1'] },
+    { id: 'lic-excel', kind: 'license', shape: 'wide', title: 'MOS Excel 2016 Expert', sub: 'Microsoft · 2021.03.07', pages: ['lic-mos-excel'] },
+    { id: 'lic-word', kind: 'license', shape: 'wide', title: 'MOS Word 2016 Expert', sub: 'Microsoft · 2019.03.30', pages: ['lic-mos-word'] },
+    { id: 'lic-access', kind: 'license', shape: 'wide', title: 'MOS Access 2016', sub: 'Microsoft · 2019.04.20', pages: ['lic-mos-access'] },
+    { id: 'graduation', kind: 'edu', title: '졸업증명서 — 동명대학교', sub: '경영학부 금융·회계학과 · 부전공 광고홍보학과 · 2021.02.17 졸업', pages: ['cert-graduation'] },
+  ];
+  const KIND = { career: '경력', license: '자격', edu: '학력' };
+  const binder = $('#binder');
+  binder.innerHTML = DOCS.map((d, i) => `
+    <li class="doc reveal${d.shape ? ' doc--' + d.shape : ''}" data-kind="${d.kind}">
+      <button type="button" data-doc="${d.id}">
+        <span class="doc__sheet${d.pages.length > 1 ? ' has-pages' : ''}">
+          <img src="${D}${d.pages[0]}-thumb.webp" alt="" loading="lazy" decoding="async">
+          <span class="doc__tag">증빙 ${String(i + 1).padStart(2, '0')}</span>
+          ${d.pages.length > 1 ? `<span class="doc__pages">${d.pages.length}쪽</span>` : ''}
+        </span>
+        <span class="doc__cap"><b>${d.title}</b><span>${KIND[d.kind]} · ${d.sub.split(' · ').slice(-1)[0]}</span></span>
+      </button>
+    </li>`).join('');
+  $$('.doc', binder).forEach((el, i) => { el.style.setProperty('--d', `${(i % 4) * 0.06}s`); io.observe(el); });
+
+  // filters
+  const chips = $$('.chip');
+  $$('[data-count-of]').forEach(s => {
+    const k = s.dataset.countOf;
+    s.textContent = k === 'all' ? DOCS.length : DOCS.filter(d => d.kind === k).length;
+  });
+  let filter = 'all';
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    filter = chip.dataset.filter;
+    chips.forEach(c => { const on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+    let n = 0;
+    $$('.doc', binder).forEach(el => {
+      const show = filter === 'all' || el.dataset.kind === filter;
+      el.classList.toggle('is-out', !show);
+      el.classList.remove('is-enter');
+      if (show) { el.classList.add('is-in'); void el.offsetWidth; el.style.setProperty('--i', `${n++ * 0.05}s`); el.classList.add('is-enter'); }
+    });
+  }));
+
+  // viewer
+  const viewer = $('#viewer');
+  const vImg = $('#viewer-img');
+  const stage = $('#viewer-stage');
+  const zoomBtn = $('#viewer-zoom');
+  const slides = DOCS.flatMap((d, di) => d.pages.map((p, pi) => ({ d, di, p, pi })));
+  let cur = 0;
+  let lastFocus = null;
+
+  const preload = i => { const s = slides[(i + slides.length) % slides.length]; const im = new Image(); im.src = D + s.p + '.webp'; };
+  const setZoom = on => {
+    stage.classList.toggle('is-zoomed', on);
+    zoomBtn.classList.toggle('is-on', on);
+    zoomBtn.setAttribute('aria-label', on ? '축소' : '확대');
+    if (!on) stage.scrollTo(0, 0);
+  };
+  const show = (i, dir = 0) => {
+    cur = (i + slides.length) % slides.length;
+    const s = slides[cur];
+    const apply = () => {
+      vImg.src = D + s.p + '.webp';
+      vImg.alt = s.d.title + (s.d.pages.length > 1 ? ` ${s.pi + 1}쪽` : '') + ' (개인정보 가림)';
+      $('#viewer-no').textContent = '증빙 ' + String(s.di + 1).padStart(2, '0');
+      $('#viewer-title').textContent = s.d.title;
+      $('#viewer-sub').textContent = s.d.sub;
+      $('#viewer-count').textContent = `${s.di + 1} / ${DOCS.length}` + (s.d.pages.length > 1 ? ` · ${s.pi + 1}쪽 / ${s.d.pages.length}쪽` : '');
+      setZoom(false);
+    };
+    if (!dir || reduce) { apply(); }
+    else {
+      vImg.style.setProperty('--dx', `${dir * -16}px`);
+      vImg.classList.add('is-swap');
+      setTimeout(() => {
+        apply();
+        vImg.style.setProperty('--dx', `${dir * 16}px`);
+        const done = () => requestAnimationFrame(() => vImg.classList.remove('is-swap'));
+        vImg.complete ? done() : vImg.addEventListener('load', done, { once: true });
+      }, 180);
+    }
+    preload(cur + 1); preload(cur - 1);
+  };
+  const open = id => {
+    const i = slides.findIndex(s => s.d.id === id);
+    if (i < 0) return;
+    lastFocus = document.activeElement;
+    show(i);
+    viewer.showModal();
+    document.body.classList.add('is-locked');
+  };
+  const close = () => viewer.close();
+  viewer.addEventListener('close', () => {
+    document.body.classList.remove('is-locked');
+    lastFocus && lastFocus.focus && lastFocus.focus();
+  });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-doc]');
+    if (t) { e.preventDefault(); open(t.dataset.doc); }
+  });
+  $('#viewer-close').addEventListener('click', close);
+  $('#viewer-prev').addEventListener('click', () => show(cur - 1, -1));
+  $('#viewer-next').addEventListener('click', () => show(cur + 1, 1));
+  zoomBtn.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
+  vImg.addEventListener('click', () => setZoom(!stage.classList.contains('is-zoomed')));
+  viewer.addEventListener('click', e => { if (e.target === viewer) close(); }); // backdrop
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1, -1); }
+  });
+  // swipe on touch
+  let tx = null;
+  stage.addEventListener('touchstart', e => { if (!stage.classList.contains('is-zoomed')) tx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) dx < 0 ? show(cur + 1, 1) : show(cur - 1, -1);
+  });
 })();
