@@ -2,6 +2,8 @@
 
 회계 · 인사 · 급여 · 경영지원 4년 6개월, 정민지의 개인 포트폴리오 사이트입니다.
 
+**사이트:** https://jungminji-at-work.netlify.app
+
 [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Immamakeit/mj-portfolio)
 
 ## 구성
